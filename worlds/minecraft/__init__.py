@@ -65,9 +65,18 @@ class MinecraftSettings(settings.Group):
             if os.path.exists(path) and not os.path.isdir(path):
                 raise ValueError(f"'{path}' must be a folder")
 
+    class ServerViewDistance(int):
+        """
+        Server view distance value to set in server.properties; if not set, uses default
+        """
+
+        required = False
+
     server_directory: ServerDirectory = ServerDirectory("Minecraft AP Server Directory")
     release_channel: ReleaseChannel = ReleaseChannel("release")
     java: JavaExecutable | None = JavaExecutable(None)
+    server_view_distance: ServerViewDistance | None = None
+
 
 class MinecraftWebWorld(WebWorld):
     theme = "jungle"
@@ -183,11 +192,14 @@ class MinecraftWorld(World):
             "include_hard_advancements": self.options.include_hard_advancements.value,
             "include_unreasonable_advancements": self.options.include_unreasonable_advancements.value,
             "include_postgame_advancements": self.options.include_postgame_advancements.value,
-            'include_mace': self.options.include_mace.value,
+            "include_mace": self.options.include_mace.value,
         }
 
     def generate_early(self: "MinecraftWorld") -> None:
-        if "Over-Overkill" in self.options.exclude_locations or self.options.include_hard_advancements.value is False:
+        if (
+            "Over-Overkill" in self.options.exclude_locations
+            or self.options.include_hard_advancements.value is False
+        ):
             self.options.include_mace.value = False
         re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
         if re_gen_passthrough and self.game in re_gen_passthrough:

@@ -91,7 +91,7 @@ def format_bytes(size):
 
 
 def get_options() -> "MinecraftSettings":
-    return Utils.get_settings()["minecraft_options"]
+    return Utils.get_settings().minecraft_options
 
 
 class ServerStatus(Enum):
@@ -473,22 +473,26 @@ class MinecraftClient(MDApp):
 
         # new for 26.3: disable whitelisting, as it is enabled by default now
         neo_dir = context["neoforge_dir"]
-        server_properties_path = os.path.join(
-            neo_dir, "server.properties"
-        )
+        server_properties_path = os.path.join(neo_dir, "server.properties")
         if os.path.isfile(server_properties_path):
             self.log_warn("Existing server.properties found; overwriting it")
         with open(server_properties_path, "w") as server_properties_file:
-            server_properties_file.writelines(["white-list=false"])
+            print("white-list=false", file=server_properties_file)
             if self.apmc.get("set_seed", False):
-                server_properties_file.writelines(
-                    [f"level-seed={self.apmc["world_seed"]}"]
+                print(
+                    f"level-seed={self.apmc["world_seed"]}", file=server_properties_file
                 )
             if self.apmc.get("world_difficulty", False):
-                server_properties_file.writelines(
-                    [f"difficulty={self.apmc["world_difficulty"]}"]
+                print(
+                    f"difficulty={self.apmc["world_difficulty"]}",
+                    file=server_properties_file,
                 )
-
+            self.log_info(f"view distance setting is {options.server_view_distance}")
+            if options.server_view_distance:
+                print(
+                    f"view-distance={options.server_view_distance}",
+                    file=server_properties_file,
+                )
 
         os.environ["JAVA_OPTS"] = ""
         neo_run = context["neoforge_run_args"]
