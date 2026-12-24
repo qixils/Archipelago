@@ -482,6 +482,8 @@ def set_special_rules(self: "MinecraftWorld") -> None:
         postgame_advancements.update(Constants.exclusion_info["ender_dragon"])
     if bosses.wither:
         postgame_advancements.update(Constants.exclusion_info["wither"])
+    if bosses.elder_guardian:
+        postgame_advancements.update(Constants.exclusion_info["elder_guardian"])
 
     def location_count(state: CollectionState) -> int:
         return len(
