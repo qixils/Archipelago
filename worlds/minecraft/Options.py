@@ -21,7 +21,7 @@ from dataclasses import dataclass
 
 
 class AdvancementGoal(Range):
-    """Number of advancements required to spawn bosses."""
+    """Number of advancements required to finish the game."""
 
     display_name = "Advancement Goal"
     range_start = 0
@@ -30,7 +30,7 @@ class AdvancementGoal(Range):
 
 
 class EggShardsRequired(Range):
-    """Number of dragon egg shards to collect to spawn bosses."""
+    """Number of dragon egg shards to collect to finish the game."""
 
     display_name = "Egg Shards Required"
     range_start = 0
@@ -48,7 +48,10 @@ class EggShardsAvailable(Range):
 
 
 class BossGoal(OptionSet):
-    """Bosses which must be defeated to finish the game. Valid Bosses: Ender Dragon, Wither, Elder Guardian, Warden"""
+    """Bosses which must be defeated to finish the game.
+    Note that defeating bosses won't count towards finishing the game until after meeting any other requirements.
+
+    Valid Bosses: Ender Dragon, Wither, Elder Guardian, Warden"""
 
     display_name = "Required Bosses"
     default = ["Ender Dragon"]
